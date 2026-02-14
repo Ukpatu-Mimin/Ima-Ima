@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dearest Gentle Reader 🤍</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  
+     font-family: 'Inter', sans-serif;
+   /* background: linear-gradient(180deg, #ff6fae 0%, #ff2f8b 100%); */
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 1s ease;
+}
+
+.active {
+    display: flex;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 45px 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    max-width: 300px;
+    transition: transform 0.4s ease;
+}
+
+.polaroid:hover {
+    transform: scale(1.03);
+}
+
+button {
+    transition: all 0.3s ease;
+    background-color: deeppink;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.heart {
+    position: fixed;
+    top: -5vh;
+    font-size: 18px;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear forwards;
+    filter: blur(0.3px);
+
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-5vh) translateX(0px);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUp {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* Soft entrance bounce */
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 45px 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-width: 300px;
+    transition: transform 0.4s ease;
+    animation: popIn 0.8s ease;
+    border-radius: 6px;
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* Glow animation for special headings */
+@keyframes glow {
+    0% { text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+    50% { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+    100% { text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+}
+
+h1 {
+    animation: glow 3s infinite;
+}
+
+@keyframes letterRise {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-letter {
+    animation: letterRise 1s ease;
+}
+
+.perspective {
+    perspective: 1000px;
+}
+
+#flap {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+
+
+</style>
+</head>
+
+<body class="bg-rose-50 text-rose-900 ">
+
+<audio id="bgMusic" src="songs.mp4"></audio>
+
+<!-- FLOATING HEARTS -->
+<div id="hearts"></div>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+    <h1 class="text-4xl mb-6 font-[Playfair_Display]">I have something for you, Ima.</h1>
+    <button onclick="nextScreen()" class="bg-[#ed4a9b] px-6 py-2 rounded-full">Open</button>
+</div>
+
+
+<!-- SCREEN 2 ENVELOPE -->
+<div id="screen2" class="screen flex-col items-center justify-center">
+
+<div class="relative cursor-pointer" onclick="openEnvelope()">
+
+    <!-- Envelope Body -->
+    <div class="w-80 h-56 bg-[#f9d6e5] rounded-lg shadow-2xl relative overflow-hidden perspective">
+
+        <!-- Flap -->
+        <div id="flap" class="absolute top-0 left-0 w-full h-28 bg-[#e8a0bf] origin-top transition-transform duration-700"
+        style="clip-path: polygon(0 0, 50% 100%, 100% 0);">
+        </div>
+
+        <!-- Letter -->
+        <div id="letterCard" class="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-700">
+            <h2 class="text-2xl font-[Playfair_Display] text-rose-700 px-4">
+                Ima…<br>Will you be my Valentine? 🤍
+            </h2>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="answerBtns" class="hidden mt-8 flex gap-6">
+    <button onclick="startMemories()" class="bg-rose-400 text-white px-6 py-2 rounded-full shadow-lg">
+        Yes 💗
+    </button>
+    <button id="noBtn" onmouseover="moveNo()" class="bg-gray-300 px-6 py-2 rounded-full">
+        No
+    </button>
+</div>
+
+</div>
+
+
+<!-- MEMORY SCREENS -->
+
+<div id="screen3" class="screen">
+    <div class="polaroid">
+        <video src="videos4.mp4" class="w-72 h-72 object-cover" controls></video>
+        <p class="mt-4">It all started with a fine boy ❤️</p>
+    </div>
+    <button onclick="nextScreen()" class="mt-8 bg-[#ed4a9b] px-6 py-2 rounded-full">Next</button>
+</div>
+
+<div id="screen4" class="screen">
+    <div class="polaroid">
+        <video src="videos5.mp4" class="w-72 h-72 object-cover" controls></video>
+        <p class="mt-4">Met a finer girl ❤️</p>
+    </div>
+    <button onclick="nextScreen()" class="mt-8 bg-[#ed4a9b] px-6 py-2 rounded-full">Next</button>
+</div>
+
+<div id="screen5" class="screen">
+    <div class="polaroid">
+        <img src="pics1.jpeg" class="w-72 h-72 object-cover">
+        <p class="mt-4">She was with another😭😩😶‍🌫️🤦‍♀️...........</p>
+    </div>
+    <button onclick="nextScreen()" class="mt-8 bg-[#e8d8c3] px-6 py-2 rounded-full">Next</button>
+</div>
+
+<div id="screen6" class="screen">
+    <div class="polaroid">
+        <video src="videos1.mp4" class="w-72 h-72 object-cover" controls></video>
+        <p class="mt-4">You Being you.</p>
+    </div>
+    <button onclick="nextScreen()" class="mt-8 bg-[#ed4a9b] px-6 py-2 rounded-full">Next</button>
+</div>
+
+<div id="screen7" class="screen">
+    <div class="polaroid">
+        <video src="videos6.mp4" class="w-72 h-72 object-cover" controls></video>
+        <p class="mt-4">Me Being Me.</p>
+    </div>
+    <button onclick="nextScreen()" class="mt-8 bg-[#ed4a9b] px-6 py-2 rounded-full">Next</button>
+</div>
+
+<div id="screen8" class="screen">
+    <div class="polaroid">
+        <video src="videos2.mp4" class="w-72 h-72 object-cover" controls></video>
+        <p class="mt-4">Soft love looks good on us.</p>
+    </div>
+    <button onclick="nextScreen()" class="mt-8 bg-[#ed4a9b] px-6 py-2 rounded-full">Next</button>
+</div>
+
+<!-- LOVE LETTER -->
+<div id="screen9" class="screen">
+    <div class="bg-[#ffd1e6] p-10 rounded-xl shadow-2xl max-w-xl animate-letter">
+        <h2 class="text-2xl mb-6 font-[Playfair_Display] text-rose-700">
+            Dearest Ima,
+        </h2>
+        <p id="letter" class="leading-relaxed text-lg text-gray-800"></p>
+    </div>
+</div>
+
+
+<!-- FINAL -->
+<div id="screen10" class="screen">
+    <div class="polaroid">
+     <img src="pics2.jpeg" class="w-72 h-72 object-cover"> </div>
+    <h1 class="text-4xl mb-4 font-[Playfair_Display]">Forever looks good on us 🤍 My Forever Valentine🥰🌸💐🌹</h1>
+    <button onclick="location.reload()" class="bg-[#e8b4b8] px-6 py-2 rounded-full">Replay</button>
+</div>
+
+<script>
+let current = 1;
+const totalScreens = 9;
+
+function nextScreen() {
+    document.getElementById("screen" + current).classList.remove("active");
+    current++;
+    document.getElementById("screen" + current).classList.add("active");
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random()*70 + "%";
+    btn.style.left = Math.random()*70 + "%";
+}
+
+function openEnvelope() {
+    document.getElementById("flap").style.transform = "rotateX(180deg)";
+    document.getElementById("letterCard").style.opacity = "1";
+    document.getElementById("answerBtns").classList.remove("hidden");
+}
+function startMemories() {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.4;
+    music.play().catch(err => console.log(err));
+    nextScreen();
+}
+
+
+const text = "Happy Valentine's Day, my love. 💌I’ve been sitting here thinking about us, and every time I do, my heart feels too full – like it might burst from how much you mean to me. You’re not just my boyfriend; you’re my safe place, my biggest laugh, my softest comfort on hard days, and the person who makes ordinary moments feel like magic. I L0ve You Udoaka Friday Udoaka Jnr.";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    } else {
+        setTimeout(nextScreen, 2500);
+    }
+}
+
+document.getElementById("screen7").addEventListener("click", typeWriter);
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+}
+
+setInterval(createHeart, 500);
+
+
+</script>
+
+</body>
+</html>
